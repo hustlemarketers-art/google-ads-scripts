@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Five free, read-only Google Ads scripts for account audits: campaign performance, search terms with Performance Max, Shopping products and budget pacing.">
+  <meta name="author" content="Ishant Sharma, founder of Hustle Marketers">
+  <link rel="canonical" href="https://hustlemarketers-art.github.io/google-ads-scripts/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Google Ads Scripts for Account Audits and Reporting">
+  <meta property="og:description" content="Five free, read-only Google Ads scripts for campaign audits, search term reports including Performance Max, Shopping product performance, budget pacing and broken final URL checks.">
+  <meta property="og:url" content="https://hustlemarketers-art.github.io/google-ads-scripts/">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"SoftwareApplication","@id":"https://hustlemarketers-art.github.io/google-ads-scripts/#app","name":"Google Ads Scripts for PPC Audits and Reporting","url":"https://hustlemarketers-art.github.io/google-ads-scripts/","description":"Five free, read-only Google Ads scripts that report campaign performance, search terms including Performance Max, Shopping product performance, monthly budget pacing and broken final URLs. The scripts never change account settings.","applicationCategory":"BusinessApplication","operatingSystem":"Google Ads scripts (JavaScript runtime)","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/hustlemarketers-art/google-ads-scripts","programmingLanguage":"JavaScript","datePublished":"2026-12-13","dateModified":"2026-12-13","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://ishantsharmamarketer.com/#person"},"publisher":{"@id":"https://hustlemarketers.com/#organization"}},
+    {"@type":"Person","@id":"https://ishantsharmamarketer.com/#person","name":"Ishant Sharma","url":"https://ishantsharmamarketer.com/","jobTitle":"Founder & CEO","worksFor":{"@id":"https://hustlemarketers.com/#organization"},"sameAs":["https://github.com/hustlemarketers-art","https://www.linkedin.com/in/ishant-digital-marketing-specialist","https://x.com/HustleMarketers"]},
+    {"@type":"Organization","@id":"https://hustlemarketers.com/#organization","name":"Hustle Marketers","url":"https://hustlemarketers.com/"},
+    {"@type":"FAQPage","@id":"https://hustlemarketers-art.github.io/google-ads-scripts/#faq","mainEntity":[
+      {"@type":"Question","name":"Are these Google Ads scripts safe to run on a live account?","acceptedAnswer":{"@type":"Answer","text":"Yes. All five scripts are read-only. They query the account with GAQL through AdsApp.search() and write results to a spreadsheet or the logs. They do not change bids, budgets, negative keywords, product exclusions or tracking settings."}},
+      {"@type":"Question","name":"Do the scripts report Performance Max search terms?","acceptedAnswer":{"@type":"Answer","text":"Yes. The search term script reports Search and Shopping search terms at ad group level and Performance Max search terms at campaign level in the same report. Performance Max coverage is controlled by the INCLUDE_PMAX setting."}},
+      {"@type":"Question","name":"What do I need to change before running a script?","acceptedAnswer":{"@type":"Answer","text":"Each script has configuration constants at the top. Set the spend and click thresholds, the date range and any CPA or ROAS target. The budget pacing script requires MONTHLY_BUDGET to be set before it will produce a useful report."}},
+      {"@type":"Question","name":"Do the scripts cost anything to use?","acceptedAnswer":{"@type":"Answer","text":"No. The scripts are free and published under the MIT licence. There is no account to create, no API key and no installation beyond pasting one file into the Google Ads scripts editor."}},
+      {"@type":"Question","name":"Can I run all five scripts in one account?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each script is standalone, so you paste one file into one script slot and schedule it on its own. Running one script does not depend on any of the others."}}
+    ]}
+  ]}
+  </script>
+  <title>Free Google Ads Scripts for Account Audits | Hustle Marketers</title>
+  <style>
+    :root{--ink:#191525;--muted:#665f74;--purple:#6337c6;--line:#e8e1f0;--paper:#fff;--bg:#f7f5fb;--red:#a02b38;--green:#1b6754}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main{max-width:1080px;margin:0 auto;padding:36px 24px 48px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px;gap:12px}
+    .brand{font-weight:750;letter-spacing:-.4px;font-size:20px}.tag{color:var(--muted);font-size:13px}
+    .eyebrow{color:var(--purple);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:12px;margin:38px 0 8px}
+    h1{font-size:clamp(30px,5vw,46px);line-height:1.15;letter-spacing:-1.5px;margin:0 0 15px}
+    h2{font-size:24px;letter-spacing:-.5px;margin:40px 0 14px}h3{font-size:17px;margin:26px 0 8px}p{margin:0 0 14px}
+    .answer{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--purple);border-radius:14px;padding:22px 24px;margin:0 0 30px;max-width:760px;box-shadow:0 4px 18px #20133b04}
+    .answer p{margin:0;font-size:17px;line-height:1.6}
+    .intro{max-width:720px;color:var(--muted)}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 4px 18px #20133b04;margin-bottom:22px}
+    table{border-collapse:collapse;width:100%;font-size:14px;margin:0 0 10px}
+    th,td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top}
+    th{background:#f1ebfc;font-weight:700;font-size:13px}
+    code{background:#f4f0fa;padding:2px 5px;border-radius:3px;color:var(--ink);font-size:13px}
+    pre{background:#f4f0fa;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13px;margin:0 0 14px}
+    pre code{background:none;padding:0}
+    ol,ul{margin:0 0 14px;padding-left:22px}li{margin-bottom:8px}
+    .note{font-size:13px;color:var(--muted);background:#fff6ed;border:1px solid #f0dcc4;border-radius:10px;padding:14px 16px;margin:0 0 18px}
+    details{margin-bottom:10px;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:#fff}
+    summary{cursor:pointer;font-weight:650}details p{font-size:15px;margin:12px 0 0;color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 18px #20133b04}
+    .card h3{margin:0 0 8px;font-size:17px}.card p{font-size:14px;color:var(--muted);margin:0 0 12px}
+    footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:40px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:12px}
+    a{color:var(--purple);text-decoration-thickness:1px;text-underline-offset:3px}
+    @media(max-width:760px){main{padding:24px 18px}.panel{padding:20px}header{align-items:flex-start}.tag{max-width:150px;text-align:right}
+    table{font-size:13px}th,td{padding:9px 10px}.answer{padding:18px 20px}.answer p{font-size:16px}}
+
+  </style>
+</head>
+<body>
+  <main>
+    <header><div class="brand">Hustle Marketers</div><div class="tag">Practical tools for paid advertising</div></header>
+
+    <div class="eyebrow">Google Ads automation</div>
+    <h1>Free Google Ads scripts for account audits and reporting</h1>
+
+    <div class="answer">
+      <p>These five Google Ads scripts are free, read-only and built for account audits. They report campaign performance, search terms including Performance Max, Shopping product performance, monthly budget pacing and broken final URLs. Each one runs on its own through GAQL and never changes bids, budgets, negatives or tracking settings.</p>
+    </div>
+
+    <p class="intro">Built and used in client accounts by <a href="https://ishantsharmamarketer.com/">Ishant Sharma</a>, Google Ads specialist and founder of Hustle Marketers. The full source is on <a href="https://github.com/hustlemarketers-art/google-ads-scripts">GitHub</a> under the MIT licence, so you can read every query before you run it.</p>
+
+    <h2>What each script reports</h2>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Script</th><th>What it reports</th><th>First setting to review</th></tr></thead>
+        <tbody>
+          <tr><td><code>01-campaign-performance-audit.js</code></td><td>Campaign spend, clicks, conversions, CPA, conversion value ROAS and review flags for spend with no conversions, CPA above target and ROAS below target.</td><td>Spend and click thresholds, plus your optional CPA or ROAS target.</td></tr>
+          <tr><td><code>02-search-term-review.js</code></td><td>Search and Shopping search terms at ad group level, plus Performance Max search terms at campaign level, in one report.</td><td>Date range, thresholds and <code>INCLUDE_PMAX</code>.</td></tr>
+          <tr><td><code>03-shopping-product-performance.js</code></td><td>Product performance by item ID, campaign, Merchant Center ID, feed label and language. Title variants are combined.</td><td>Thresholds and a value based target suited to your products.</td></tr>
+          <tr><td><code>04-account-budget-pacing.js</code></td><td>Calendar month spend through yesterday against your monthly media budget, projected month end spend and daily spend remaining.</td><td><code>MONTHLY_BUDGET</code>, which is required.</td></tr>
+          <tr><td><code>05-ad-final-url-checker.js</code></td><td>HTTP status and redirects for every unique final URL used by enabled ads, so 404s and server errors surface before they waste spend.</td><td>Nothing is required to get a first report.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How to run one</h2>
+    <ol>
+      <li>Open the Google Ads account, then go to Tools, Bulk actions, Scripts.</li>
+      <li>Create a new script and paste the contents of one file from the repository.</li>
+      <li>Edit the configuration constants at the top of the file. Set thresholds, the date range and any target.</li>
+      <li>Authorise and preview the script, review the output, then schedule it if the report is useful.</li>
+    </ol>
+    <p class="intro">Repeat for each script you want. One file goes in one script slot, so the five never interfere with each other.</p>
+
+    <h2>Why read-only matters for an audit</h2>
+    <p>An audit script that can write to the account is a risk you carry every time it runs on a schedule. These scripts only read. That means you can hand one to a client, a new team member or a white label partner and let them run it on a live account without a change log to review afterwards. If you want the account changed, you make the change yourself after reading the report.</p>
+
+    <h2>Questions</h2>
+    <details><summary>Are these Google Ads scripts safe to run on a live account?</summary>
+      <p>Yes. All five scripts are read-only. They query the account with GAQL through <code>AdsApp.search()</code> and write results to a spreadsheet or the logs. They do not change bids, budgets, negative keywords, product exclusions or tracking settings.</p>
+    </details>
+    <details><summary>Do the scripts report Performance Max search terms?</summary>
+      <p>Yes. The search term script reports Search and Shopping search terms at ad group level and Performance Max search terms at campaign level in the same report. Performance Max coverage is controlled by the <code>INCLUDE_PMAX</code> setting.</p>
+    </details>
+    <details><summary>What do I need to change before running a script?</summary>
+      <p>Each script has configuration constants at the top. Set the spend and click thresholds, the date range and any CPA or ROAS target. The budget pacing script requires <code>MONTHLY_BUDGET</code> to be set before it will produce a useful report.</p>
+    </details>
+    <details><summary>Do the scripts cost anything to use?</summary>
+      <p>No. The scripts are free and published under the MIT licence. There is no account to create, no API key and no installation beyond pasting one file into the Google Ads scripts editor.</p>
+    </details>
+    <details><summary>Can I run all five scripts in one account?</summary>
+      <p>Yes. Each script is standalone, so you paste one file into one script slot and schedule it on its own. Running one script does not depend on any of the others.</p>
+    </details>
+
+    <h2>Related work</h2>
+    <p>If you want the wider process these scripts came out of, the <a href="https://hustlemarketers.com/tools/google-ads-audit-checklist/">Google Ads audit checklist</a> scores an account across weighted checks, and the notes on <a href="https://hustlemarketers.com/google-ads-automation/">Google Ads automation</a> cover where scripts fit next to rules and bid strategies. For accounts we run end to end, see <a href="https://hustlemarketers.com/google-ads-management/">Google Ads management</a>.</p>
+
+    <footer>
+      <span>Built by <a href="https://ishantsharmamarketer.com/">Ishant Sharma</a> at Hustle Marketers. Open source on <a href="https://github.com/hustlemarketers-art/google-ads-scripts">GitHub</a>. Last reviewed 13 December 2026.</span>
+      <a href="https://hustlemarketers.com/tools/">Explore marketing tools</a>
+    </footer>
+  </main>
+</body>
+</html>
