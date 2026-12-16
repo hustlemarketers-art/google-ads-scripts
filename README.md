@@ -67,10 +67,11 @@ npm test
 - [seo-audit-toolkit](https://github.com/hustlemarketers-art/seo-audit-toolkit): technical SEO audit and Search Console query overlap scripts.
 - [Google Ads Audit Checklist](https://hustlemarketers.com/tools/google-ads-audit-checklist/): a 64-check manual audit to pair with these reports.
 - [Free PPC and SEO tools](https://hustlemarketers.com/tools/) from Hustle Marketers.
+- [All open source tools](https://hustlemarketers-art.github.io/) from Hustle Marketers: schema studio, Google Ads scripts, SEO audit toolkit, PPC profitability calculator and Merchant Center feed monitor.
 
 ## Author
 
-**Ishant Sharma** (Chandigarh, India) has managed Google Ads, Microsoft Advertising and Meta Ads accounts since 2013 and leads [Hustle Marketers](https://hustlemarketers.com/), a digital marketing agency. Need a hand with an account? [Get in touch](https://hustlemarketers.com/contact-us/).
+**Ishant Sharma** (Zirakpur, India) has managed Google Ads, Microsoft Advertising and Meta Ads accounts since 2013 and leads [Hustle Marketers](https://hustlemarketers.com/), a digital marketing agency. Need a hand with an account? [Get in touch](https://hustlemarketers.com/contact-us/).
 
 ## License
 
