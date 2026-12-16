@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this tool or its method in your work, please cite it as below."
+type: software
+authors:
+  - family-names: "Sharma"
+    given-names: "Ishant"
+    affiliation: "Hustle Marketers"
+    email: "ishant@hustlemarketers.com"
+    website: "https://hustlemarketers.com"
+title: "Google Ads Scripts for PPC Audits and Reporting"
+abstract: "Five read-only Google Ads scripts written in GAQL for campaign performance audits, search term reports, Shopping product performance, budget pacing and broken final URL checks."
+url: "https://hustlemarketers-art.github.io/google-ads-scripts/"
+repository-code: "https://github.com/hustlemarketers-art/google-ads-scripts"
+license: MIT
+keywords:
+  - google-ads
+  - google-ads-scripts
+  - ppc
+  - gaql
+  - marketing-analytics
+references:
+  - type: data
+    title: "Google Ads campaign-type benchmarks from 22 agency accounts"
+    authors:
+      - family-names: "Sharma"
+        given-names: "Ishant"
+        affiliation: "Hustle Marketers"
+    doi: "10.5281/zenodo.23719473"
